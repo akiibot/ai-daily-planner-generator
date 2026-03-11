@@ -720,42 +720,130 @@ body {
   min-height: 30px;
 }
 
-/* ===== Responsive Design (Mobile & iPad) ===== */
+/* ===== Responsive Design (Tablet & Mobile) ===== */
 @media (max-width: 1024px) {
-  :root {
-    --planner-scale: 0.65;
-  }
   .app-layout {
     flex-direction: column;
+    height: auto;
+    min-height: 100vh;
   }
+
   .sidebar {
     width: 100%;
-    height: 45vh;
+    height: auto;
+    max-height: none;
     border-right: none;
     border-bottom: 2px solid var(--border-color);
+    overflow: visible;
+    padding: 20px;
+    gap: 14px;
   }
-  .preview-area {
-    padding: 24px;
-    align-items: flex-start;
-  }
-}
 
-@media (max-width: 768px) {
-  :root {
-    --planner-scale: 0.5;
+  .sidebar-footer {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .preview-area {
+    flex: none;
+    min-height: auto;
+    padding: 24px 16px 40px;
+    overflow: visible;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .planner-page {
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100%;
+    aspect-ratio: 794 / 1123;
+  }
+
+  .planner-content {
+    padding: 24px;
+    gap: 12px;
+  }
+
+  .planner-title {
+    font-size: 1.4rem;
+  }
+
+  .planner-date {
+    font-size: 0.8rem;
+  }
+
+  .day-circle {
+    width: 20px;
+    height: 20px;
+    font-size: 0.5rem;
+  }
+
+  .section-title {
+    font-size: 0.65rem;
+  }
+
+  .schedule-hour {
+    font-size: 0.5rem;
+  }
+
+  .checklist-item {
+    margin-bottom: 4px;
+  }
+
+  /* Weekly grid: 2 cols on tablet */
+  .weekly-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  /* Student grid: stack */
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Minimalist: stack */
+  .minimalist-grid {
+    flex-direction: column;
+    gap: 12px;
   }
 }
 
 @media (max-width: 480px) {
-  :root {
-    --planner-scale: 0.38;
-  }
   .sidebar {
-    height: 50vh;
     padding: 16px;
+    gap: 10px;
   }
-  .preview-area {
+
+  .sidebar-header h1 {
+    font-size: 1rem;
+  }
+
+  .planner-content {
     padding: 16px;
+    gap: 8px;
+  }
+
+  .planner-title {
+    font-size: 1.1rem;
+  }
+
+  .section-box {
+    padding: 8px;
+  }
+
+  .row-split {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .weekly-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weekly-bottom {
+    flex-direction: column;
   }
 }
 
