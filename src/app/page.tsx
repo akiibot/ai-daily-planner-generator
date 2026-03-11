@@ -252,7 +252,6 @@ export default function PlannerGenerator() {
           style={{
             width: dims.width,
             height: dims.height,
-            transform: "scale(0.75)",
           }}
         >
           {/* AI Background */}
