@@ -33,12 +33,14 @@ export async function POST(req: NextRequest) {
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        "x-use-cache": "false",
       },
       method: "POST",
       body: JSON.stringify({ 
         inputs: enhancedPrompt,
         parameters: {
           negative_prompt: "text, words, letters, ugly, blurry, dark, cluttered",
+          seed: Math.floor(Math.random() * 1000000),
         }
       }),
     });
